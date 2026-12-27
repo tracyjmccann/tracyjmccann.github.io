@@ -41,7 +41,7 @@ header a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:c
 header nav{display:flex;gap:clamp(14px,2.4vw,30px);font-weight:500;font-size:16px;overflow-x:auto}
 header nav a:hover,header nav a[aria-current]{color:var(--accent)}
 .name{font-weight:800;white-space:nowrap}
-.hero{background:linear-gradient(var(--sky),var(--sky2));position:relative}
+.hero{overflow:hidden;background:linear-gradient(var(--sky),var(--sky2));position:relative}
 .hero .in{padding:clamp(36px,5vw,64px) 0 0;position:relative;z-index:1}
 .hero-pad{padding-inline:max(5vw,18px)}
 .hero h1 span{display:block;font-size:.56em;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin-top:.35em}
@@ -52,7 +52,7 @@ header nav a:hover,header nav a[aria-current]{color:var(--accent)}
 .btn.alt{background:var(--bg);color:var(--ink);border-color:var(--ink)}
 .face{display:block;border-radius:50%;border:5px solid var(--cloud);width:clamp(190px,21vw,260px);height:auto;aspect-ratio:1}
 .who{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:start}
-.scene{display:block;width:100%;height:clamp(230px,30vw,400px);margin-top:clamp(-70px,-4vw,-10px)}
+.scene{--h:clamp(230px,28vw,440px);display:block;height:var(--h);width:calc(var(--h)*3.6);margin:-40px 0 0 calc(50% - var(--h)*1.8);overflow:visible}
 .nums{background:var(--deep);color:#fff;padding:30px max(5vw,18px)}
 .nums dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
 .nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
@@ -95,9 +95,10 @@ details[open] .a,details:not([open]) .b{display:none}
 footer{background:var(--deep);color:#d3e2e6;font-size:15px;padding:0 max(5vw,18px) 32px}
 footer .in{border-top:1px solid #ffffff40;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:inherit}
+@media(max-width:1180px){.scene{margin-top:12px}}
 @media(max-width:820px){.feat,.skills,.work{grid-template-columns:minmax(0,1fr)}.cred{grid-template-columns:minmax(0,1fr)}.nums dl{grid-template-columns:repeat(2,minmax(0,1fr))}.job,.tools div{grid-template-columns:minmax(0,1fr)}.when span{display:inline;margin-left:8px}}
 @media(max-width:700px){.who{grid-template-columns:minmax(0,1fr)}.face{grid-row:1;width:132px;border-width:4px}}
-@media(max-width:600px){header .in{flex-wrap:wrap;gap:0;padding-top:4px}header nav{width:100%;justify-content:space-between;gap:12px;font-size:15px}html{scroll-padding-top:108px}.scene{margin-top:12px}}
+@media(max-width:600px){header .in{flex-wrap:wrap;gap:0;padding-top:4px}header nav{width:100%;justify-content:space-between;gap:12px;font-size:15px}html{scroll-padding-top:108px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header,.scene,.acts{display:none}.nums,.contact,footer{background:none;color:#000}}
 </style>
@@ -121,16 +122,17 @@ footer a{color:inherit}
 <g id="door"><rect width="74" height="92" fill="var(--door)"/><path d="M0 15h74M0 30h74M0 45h74M0 60h74M0 75h74" stroke="var(--doorl)" stroke-width="3"/><rect width="74" height="8" fill="var(--doorl)"/><rect x="31" y="80" width="12" height="4" rx="2" fill="var(--wall)"/></g>
 <g id="cl"><path d="M10 40a20 20 0 0 1 22-24 30 30 0 0 1 56-4 24 24 0 0 1 36 16 14 14 0 0 1 4 26H22A16 16 0 0 1 10 40z" fill="var(--cloud)"/></g>
 </defs>
+<use href="#cl" x="-330" y="70" opacity=".8"/><use href="#cl" x="1640" y="60" opacity=".8"/>
 <circle cx="1010" cy="172" r="54" fill="var(--sun)"/>
 <use href="#cl" x="300" y="96" opacity=".8"/><use href="#cl" transform="translate(1180 120) scale(1.3)" opacity=".85"/><use href="#cl" transform="translate(560 130) scale(.7)" opacity=".7"/>
-<path d="M0 262C180 214 330 246 520 232s330-44 520-10 270 4 400-14v200H0z" fill="var(--hill)"/>
+<path d="M-1400 236C-1000 270-420 300 0 262C180 214 330 246 520 232s330-44 520-10 270 4 400-14 900 60 1400 20V400H-1400z" fill="var(--hill)"/>
 <!-- grain elevator -->
 <g transform="translate(330 150)"><path d="M0 100V26a14 14 0 0 1 28 0v74zM28 100V26a14 14 0 0 1 28 0v74zM56 100V26a14 14 0 0 1 28 0v74z" fill="var(--wall)"/><path d="M18 100V14l10 12v74zM46 100V14l10 12v74zM74 100V14l10 12v74z" fill="var(--wallsh)"/><path d="M8 14V-8h68v22z" fill="var(--wall)"/><path d="M58 14V-8h18v22z" fill="var(--wallsh)"/><path d="M2-6 42-24 82-6z" fill="var(--roof)"/></g>
-<path d="M0 278c220-40 420-24 700-22s520-34 740-6v160H0z" fill="var(--hill2)"/>
-<path d="M0 304c260-34 560-18 800-14s440-20 640-4v120H0z" fill="var(--wheat)"/>
-<path d="M0 330C200 306 330 300 470 296L300 400H0zM620 292 560 400H820L760 291zM940 292l130 108h250L1100 288z" fill="var(--wheat2)" opacity=".55"/>
+<path d="M-1400 262C-900 240-300 310 0 278c220-40 420-24 700-22s520-34 740-6 900 4 1400-12V400H-1400z" fill="var(--hill2)"/>
+<path d="M-1400 300C-900 280-300 334 0 304c260-34 560-18 800-14s440-20 640-4 900-10 1400 8V400H-1400z" fill="var(--wheat)"/>
+<path d="M-1400 330C-800 310-300 350 0 330C200 306 330 300 470 296L300 400H-1400zM620 292 560 400H820L760 291zM940 292l130 108h250L1100 288z" fill="var(--wheat2)" opacity=".55"/>
 <!-- storage row -->
-<path d="M0 372h1440v28H0z" fill="var(--road)"/>
+<path d="M-1400 372h4240v28H-1400z" fill="var(--road)"/>
 <g transform="translate(560 246)">
 <path d="M-10 126h720l40 12H20z" fill="#000" opacity=".16"/>
 <rect width="700" height="126" fill="var(--wall)"/><path d="M640 0h60v126h-60z" fill="var(--wallsh)"/>
