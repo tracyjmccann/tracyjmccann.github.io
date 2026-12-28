@@ -68,6 +68,7 @@ header nav a:hover,header nav a[aria-current]{color:var(--accent)}
 .flow li:not(:last-child)::after{content:"";position:absolute;left:7px;top:35px;bottom:-19px;width:2px;background:var(--ink)}
 .flow li:last-child::before{background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 28%,transparent)}
 .flow b{display:block}
+.case{background:var(--tint);border-radius:12px;padding:12px 26px}.case div{padding:12px 0}.case dt{font-weight:700}
 .work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:40px}
 .work p:last-child{max-width:60ch}
 .tint{background:var(--tint)}
@@ -166,6 +167,14 @@ footer a{color:inherit}
 <li><b>AI works out the request</b>Is this user being added or removed?</li>
 <li><b>Aha! work item is created</b>The request is traceable for security audits.</li>
 <li><b>A person approves</b>No access changes without a human decision.</li></ol></article>
+<article class="feat"><div>
+<p class="where">Corporate facilities, business analysis</p>
+<h3>Designing for people who don't want another app</h3>
+<p>A corporate facilities team ran its work requests on phone calls, sticky notes, and paper pinned to a bulletin board. When a job was finished, the paper was thrown away. Nothing was tracked, and the person who asked never heard back.</p></div>
+<dl class="case">
+<div><dt>My role</dt><dd>As Senior Business Analyst, I gathered the requirements for a modern ticketing system.</dd></div>
+<div><dt>What made it hard</dt><dd>Some of the workers were uncomfortable with computers, and some didn't have smartphones. A system that only worked for confident users would have failed.</dd></div>
+<div><dt>Result</dt><dd>I handed the requirements to Facilities Management to seek vendor proposals or explore an internal build.</dd></div></dl></article>
 <div class="work">
 <article><p class="where">Storable, product management</p><h3>Snapshot, the first in-app AI feature in any Storable product</h3><p>I owned Snapshot from requirements through deployment. It gives self-storage operators a quick summary of tenant activity inside Storable Edge.</p></article>
 <article><p class="where">Storable, product ownership</p><h3>Taking Storable Edge to Canada and the UK</h3><p>I led internationalization for launch, including multi-language support, a Payrix-to-Stripe payment migration and a payments micro front end. I worked with Legal on Canadian French language laws and with the Payments team on interoperability. The work laid the groundwork for Mexico and Australia.</p></article>
